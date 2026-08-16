@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package electronica360.controller;
 
 import electronica360.entity.Producto;
@@ -12,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/productos")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ProductoController {
 
     @Autowired
@@ -45,10 +42,9 @@ public class ProductoController {
         return productoService.actualizarProducto(producto);
     }
 
-    // Eliminar un producto
+    // Eliminar producto
     @DeleteMapping("/{id}")
     public void eliminarProducto(@PathVariable Integer id) {
         productoService.eliminarProducto(id);
     }
-
 }
